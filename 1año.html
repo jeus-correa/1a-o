@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>365 Días Amándote - Nuestro Universo</title>
+    <!-- Tipografías Formales y Estructuradas -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #f0f0f5;
+            --accent: #d896ff;
+            --accent-soft: rgba(216, 150, 255, 0.4);
+            --font-main: 'Cormorant Garamond', serif;
+            --font-serif: 'Cinzel', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            font-size: 1.25rem;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* FONDO CREADO CON CSS - DESTELLO DEL UNIVERSO Y ESTRELLAS */
+        .space-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -3;
+            background-color: #000000;
+            background-image: 
+                radial-gradient(circle at 40% 60%, rgba(45, 12, 70, 0.7) 0%, transparent 60%),
+                radial-gradient(circle at 80% 20%, rgba(15, 30, 80, 0.6) 0%, transparent 50%),
+                radial-gradient(circle at 10% 10%, rgba(60, 20, 40, 0.5) 0%, transparent 50%);
+        }
+
+        .universe-burst {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, rgba(160, 100, 255, 0.15) 0%, rgba(50, 20, 120, 0.05) 40%, transparent 80%);
+            border-radius: 50%;
+            z-index: -2;
+            animation: breathe 8s infinite alternate ease-in-out;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        @keyframes breathe {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
+
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle infinite alternate;
+            will-change: transform, opacity;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 0.8; transform: scale(1.3); } 
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+            transform: rotate(-45deg);
+            opacity: 0;
+            animation: shoot linear infinite;
+            will-change: transform, opacity;
+        }
+
+        @keyframes shoot {
+            0% { transform: translateX(100vw) translateY(-50vh) rotate(-45deg); opacity: 1; }
+            5% { transform: translateX(40vw) translateY(10vh) rotate(-45deg); opacity: 0; }
+            100% { transform: translateX(40vw) translateY(10vh) rotate(-45deg); opacity: 0; }
+        }
+
+        /* Pétalos de Rosa Animados */
+        .petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 5; /* Por encima del fondo, sin bloquear interacciones */
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .petal {
+            position: absolute;
+            background-color: #e62e5c; 
+            border-radius: 15% 85% 15% 85% / 85% 15% 85% 15%; 
+            box-shadow: 0 0 15px rgba(230, 46, 92, 0.4);
+            animation: fall linear infinite, sway ease-in-out infinite alternate;
+            opacity: 0;
+            will-change: transform, opacity, top;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; opacity: 0; transform: scale(1) rotate(0deg); }
+            10% { opacity: 0.85; }
+            90% { opacity: 0.85; }
+            100% { top: 110%; opacity: 0; transform: scale(0.9) rotate(45deg); }
+        }
+
+        @keyframes sway {
+            0% { transform: translateX(0) rotate(0deg) scale(1); }
+            100% { transform: translateX(60px) rotate(180deg) scale(1.1); }
+        }
+
+        /* Sección Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to top, #000, transparent);
+            z-index: 1;
+        }
+
+        .title-pre {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            font-size: 1.8rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 10px;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.3s;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 2;
+            opacity: 0;
+            text-shadow: 0 0 30px rgba(216, 150, 255, 0.4);
+            transform: translateY(30px);
+            animation: fadeUp 1.5s ease forwards 0.7s;
+        }
+
+        .hero p {
+            font-family: var(--font-main);
+            font-size: 1.6rem;
+            font-weight: 400;
+            font-style: italic;
+            max-width: 600px;
+            z-index: 2;
+            opacity: 0;
+            line-height: 1.6;
+            transform: translateY(30px);
+            animation: fadeUp 1.5s ease forwards 1.2s;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            font-size: 2rem;
+            color: var(--accent);
+            opacity: 0;
+            animation: bounce 2s infinite, fadeIn 1s ease forwards 2.5s;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-15px) translateX(-50%); }
+            60% { transform: translateY(-7px) translateX(-50%); }
+        }
+
+        /* Secciones Normales */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6rem 10%;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section.left { flex-direction: row; }
+        .section.right { flex-direction: row-reverse; }
+
+        .content {
+            flex: 1;
+            padding: 3rem;
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .content h2 {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            position: relative;
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        .content h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -15px;
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .content p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.2rem;
+            font-weight: 400;
+        }
+
+        .image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+        }
+
+        .image-container.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .image-container img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 8px; 
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 2;
+            will-change: transform;
+        }
+
+        .image-container img:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        /* Álbum de 12 Meses */
+        .album-section {
+            padding: 6rem 5%;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(10, 5, 20, 0.5); /* Sutil fondo para separar */
+            border-top: 1px solid rgba(216, 150, 255, 0.1);
+            border-bottom: 1px solid rgba(216, 150, 255, 0.1);
+        }
+
+        .album-header {
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s ease;
+        }
+        
+        .album-header h2 { font-size: 4rem; }
+        
+        .album-header h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            width: 300px;
+        }
+
+        .album-header p {
+            text-align: center; font-size: 1.5rem; font-style: italic; color: #ccc;
+        }
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 5rem;
+            padding: 2rem;
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 15px 15px 50px 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+            opacity: 0;
+            transform: translateY(50px);
+            position: relative;
+            will-change: transform;
+        }
+        
+        .polaroid.visible {
+            opacity: 1;
+            /* Rotación gestionada individualmente por nth-child */
+        }
+
+        /* Rotaciones intercaladas para dar estilo de álbum de mesa */
+        .polaroid:nth-child(even) { transform: rotate(3deg) scale(0.95); transition-delay: 0.1s; }
+        .polaroid:nth-child(odd) { transform: rotate(-3deg) scale(0.95); transition-delay: 0.05s; }
+        .polaroid:nth-child(3n) { transform: rotate(1deg) scale(0.95); transition-delay: 0.15s; }
+        .polaroid:nth-child(5n) { transform: rotate(-2deg) scale(0.95); transition-delay: 0.2s; }
+
+        .polaroid.visible:nth-child(even) { transform: translateY(0) rotate(3deg); }
+        .polaroid.visible:nth-child(odd) { transform: translateY(0) rotate(-3deg); }
+        .polaroid.visible:nth-child(3n) { transform: translateY(0) rotate(1deg); }
+        .polaroid.visible:nth-child(5n) { transform: translateY(0) rotate(-2deg); }
+
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            z-index: 10;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            filter: brightness(0.95) contrast(1.1);
+        }
+
+        .polaroid .caption {
+            color: #222;
+            font-family: var(--font-serif);
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* Sección Final */
+        .final-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 2rem 6rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .final-section h2 {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            background: linear-gradient(to right, #e5e5e5, var(--accent), #e5e5e5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .final-text {
+            font-size: 1.6rem;
+            max-width: 800px;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .heart {
+            font-size: 5rem;
+            color: var(--accent);
+            animation: pulse 1.5s infinite;
+            filter: drop-shadow(0 0 20px rgba(216, 150, 255, 0.8));
+            margin: 1rem 0;
+        }
+
+        /* Carrusel "Te Amo" en Múltiples Idiomas */
+        .marquee-wrapper {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(216, 150, 255, 0.05);
+            backdrop-filter: blur(5px);
+            padding: 25px 0;
+            border-top: 1px solid rgba(216, 150, 255, 0.2);
+            border-bottom: 1px solid rgba(216, 150, 255, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .marquee-content {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+
+        .marquee-content span {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            margin: 0 40px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+            white-space: nowrap;
+            letter-spacing: 2px;
+        }
+
+        .marquee-content span.highlight {
+            color: var(--accent);
+            text-shadow: 0 0 15px var(--accent);
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } 
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+
+        /* Media Queries Responsivo */
+        @media (max-width: 1024px) {
+            .section.left, .section.right { flex-direction: column; text-align: center; padding: 4rem 5%; }
+            .content h2::after { left: 50%; transform: translateX(-50%); }
+            .hero h1 { font-size: 3.5rem; }
+            .content h2 { font-size: 3rem; }
+            .album-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); padding: 1rem; }
+            .polaroid:nth-child(n) { transform: translateX(0) scale(1) rotate(0deg) !important; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.8rem; }
+            .title-pre { font-size: 1.2rem; }
+            .content h2 { font-size: 2.5rem; }
+            .content p { font-size: 1.2rem; }
+            .marquee-content span { font-size: 1.5rem; margin: 0 20px;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo de Destello y Estrellas en Puro CSS/JS -->
+    <div class="space-bg"></div>
+    <div class="universe-burst"></div>
+    <div class="stars-container" id="stars-container"></div>
+    <div class="petals-container" id="petals-container"></div>
+
+    <section class="hero">
+        <h2 class="title-pre">365 Días Amándote</h2>
+        <h1>Con el Alma</h1>
+        <p>Un año entero viajando por el universo juntos. Eres mi estrella favorita en toda la inmensidad.</p>
+        <div class="scroll-down">↓</div>
+    </section>
+
+    <!-- Historias Reales 4K -->
+    <section class="section left">
+        <div class="content">
+            <h2>Mil Atardeceres</h2>
+            <p>Cada día a tu lado es una pintura con colores que no tienen fin. Desde nuestra primera mirada hasta el día de hoy, has llenado mi mundo de luz y calidez, como el atardecer más hermoso y espectacular que el universo haya visto.</p>
+            <p>Contigo, aprendí que las mejores vistas no están en los paisajes, sino en los ojos de la persona que amas cuando brillan con la luz del sol.</p>
+        </div>
+        <div class="image-container">
+            <img src="assets/sunset_couple_4k_1776041244073.png" alt="Nuestro hermoso atardecer" loading="lazy">
+        </div>
+    </section>
+
+    <section class="section right">
+        <div class="content">
+            <h2>Hasta la Luna y Más Allá</h2>
+            <p>Incluso en mis noches de más oscuridad, tú has sabido ser mi gran luna llena, guiándome con tu cariño incondicional, tu paz y tu ternura.</p>
+            <p>Hemos compartido secretos vitales bajo la luz de la luna y sueños que poco a poco construimos con nuestras propias manos. Todo esto crea un amor más profundo que un océano lleno de estrellas fugaces.</p>
+        </div>
+        <div class="image-container">
+            <img src="assets/moon_couple_4k_1776041258736.png" alt="Amor bajo la luna" loading="lazy">
+        </div>
+    </section>
+
+    <!-- Álbum de Fotos Polaroid 12 Meses -->
+    <section class="album-section">
+        <div class="content album-header" style="max-width: 100%;">
+            <h2>12 Meses de Magia</h2>
+            <p>Un recorrido por cada mes de este año perfecto a tu lado.</p>
+        </div>
+        
+        <div class="album-grid">
+            <div class="polaroid">
+                <img src="assets/album_polaroid_1_1776041504169.png" alt="Mes 1" loading="lazy">
+                <div class="caption">Mes 1</div>
+            </div>
+            <div class="polaroid">
+                <img src="assets/album_polaroid_2_1776041517181.png" alt="Mes 2" loading="lazy">
+                <div class="caption">Mes 2</div>
+            </div>
+            <div class="polaroid">
+                <img src="assets/album_polaroid_3_1776041531189.png" alt="Mes 3" loading="lazy">
+                <div class="caption">Mes 3</div>
+            </div>
+            <div class="polaroid">
+                <img src="assets/album_polaroid_4_1776041544418.png" alt="Mes 4" loading="lazy">
+                <div class="caption">Mes 4</div>
+            </div>
+            <div class="polaroid">
+                <img src="assets/album_mes_5_1776043020078.png" alt="Mes 5" loading="lazy">
+                <div class="caption">Mes 5</div>
+            </div>
+            <div class="polaroid">
+                <img src="assets/album_mes_6_1776043039284.png" alt="Mes 6" loading="lazy">
+                <div class="caption">Mes 6</div>
+            </div>
+            <div class="polaroid">
+                <img src="assets/album_mes_7_1776043054773.png" alt="Mes 7" loading="lazy">
+                <div class="caption">Mes 7</div>
+            </div>
+            <div class="polaroid">
+                <img src="assets/album_mes_8_1776043068706.png" alt="Mes 8" loading="lazy">
+                <div class="caption">Mes 8</div>
+            </div>
+            <div class="polaroid">
+                <!-- Reutilizando la versión alternativa original como Mes 9 -->
+                <img src="assets/sunset_couple_1776040911803.png" alt="Mes 9" loading="lazy">
+                <div class="caption">Mes 9</div>
+            </div>
+            <div class="polaroid">
+                <img src="assets/moon_couple_1776040925267.png" alt="Mes 10" loading="lazy">
+                <div class="caption">Mes 10</div>
+            </div>
+            <div class="polaroid">
+                <img src="assets/romantic_memory_1776040954769.png" alt="Mes 11" loading="lazy">
+                <div class="caption">Mes 11</div>
+            </div>
+            <div class="polaroid">
+                <img src="assets/nebula_space_1776040940829.png" alt="Mes 12" loading="lazy">
+                <div class="caption">Mes 12</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Rosa Romántica -->
+    <section class="section left" id="seccion-rosa">
+        <div class="content">
+            <h2>Mi Rosa Eterna</h2>
+            <p>Así como esta rosa florece adornando la inmensidad del universo de nuestra vida, mi amor por ti crece y se fortalece sin importar el tiempo ni la distancia. Eres la pureza y la belleza más espectacular de mi mundo.</p>
+            <p>Cada uno de estos pétalos que cae representa un recuerdo imborrable, tierno y romántico a tu lado. Mi amor por ti es eterno y jamás se marchitará.</p>
+        </div>
+        <div class="image-container has-glow">
+            <style>
+                .image-container.has-glow img {
+                    box-shadow: 0 0 50px rgba(230, 46, 92, 0.4);
+                    border: 1px solid rgba(230, 46, 92, 0.3);
+                }
+            </style>
+            <img src="assets/romantic_rose.png" alt="Nuestra Rosa Eterna" loading="lazy">
+        </div>
+    </section>
+
+    <section class="final-section">
+        <div class="heart">♥</div>
+        <h2>Mil Gracias Por Existir</h2>
+        <p class="final-text">Que nuestro universo continúe expandiéndose por millones de noches más. Eres mi principio y mi final.</p>
+    </section>
+
+    <!-- Carrusel de Palabras -->
+    <div class="marquee-wrapper">
+        <div class="marquee-content">
+            <!-- Primera Mitad -->
+            <span class="highlight">Te Amo</span> ✦ 
+            <span>I Love You</span> ✦ 
+            <span class="highlight">Je t'aime</span> ✦ 
+            <span>Ti Amo</span> ✦ 
+            <span class="highlight">Ich liebe dich</span> ✦ 
+            <span>Eu te amo</span> ✦ 
+            <span class="highlight">愛しています</span> ✦ 
+            <span>사랑해</span> ✦ 
+            <span class="highlight">Seni Seviyorum</span> ✦ 
+            <span>Я тебя люблю</span> ✦ 
+            <!-- Segunda Mitad Clon -->
+            <span class="highlight">Te Amo</span> ✦ 
+            <span>I Love You</span> ✦ 
+            <span class="highlight">Je t'aime</span> ✦ 
+            <span>Ti Amo</span> ✦ 
+            <span class="highlight">Ich liebe dich</span> ✦ 
+            <span>Eu te amo</span> ✦ 
+            <span class="highlight">愛しています</span> ✦ 
+            <span>사랑해</span> ✦ 
+            <span class="highlight">Seni Seviyorum</span> ✦ 
+            <span>Я тебя люблю</span> ✦ 
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const starContainer = document.getElementById('stars-container');
+            const numStars = 100; /* Optimizados para máxima fluidez */
+            
+            // Generar estrellas dinámicas en el fondo negro
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                const size = Math.random() * 2.5 + 0.5;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                
+                star.style.animationDuration = `${Math.random() * 4 + 2}s`;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                
+                starContainer.appendChild(star);
+            }
+
+            // Generar estrellas fugaces fluidas
+            setInterval(() => {
+                const shootingStar = document.createElement('div');
+                shootingStar.classList.add('shooting-star');
+                
+                shootingStar.style.top = `${Math.random() * 50}vh`;
+                shootingStar.style.animationDuration = `${Math.random() * 1.5 + 1}s`;
+                
+                starContainer.appendChild(shootingStar);
+                
+                setTimeout(() => {
+                    shootingStar.remove();
+                }, 2000);
+            }, 6000); /* Disminuida la frecuencia para no saturar memoria RAM */
+
+            // Generar pétalos de rosa cayendo suavemente
+            const petalContainer = document.getElementById('petals-container');
+            const numPetals = 45; // Cantidad romántica de pétalos
+            
+            for (let i = 0; i < numPetals; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                
+                // Varias dimensiones para realismo
+                const size = Math.random() * 15 + 12; // Entre 12px y 27px
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                
+                // Distribución a lo ancho
+                petal.style.left = `${Math.random() * 100}vw`;
+                
+                // Colores ligeramente variados
+                const hues = ['#e62e5c', '#ff1a53', '#d9184b', '#ff4d79'];
+                petal.style.backgroundColor = hues[Math.floor(Math.random() * hues.length)];
+                
+                // Tiempos independientes de caída y balanceo
+                const fallDuration = Math.random() * 8 + 10; // 10s - 18s
+                const swayDuration = Math.random() * 4 + 3; // 3s - 7s
+                const fallDelay = Math.random() * 15; // Retardo
+                const swayDelay = Math.random() * 5;
+                
+                petal.style.animationDuration = `${fallDuration}s, ${swayDuration}s`;
+                petal.style.animationDelay = `${fallDelay}s, ${swayDelay}s`;
+                
+                petalContainer.appendChild(petal);
+            }
+
+            // Observador para animaciones de reveal
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            const animatedElements = document.querySelectorAll('.content, .image-container, .album-header, .polaroid');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
